@@ -1,0 +1,52 @@
+<div class="cart-footer page-width">
+  <div class="cart-footer__inner">
+    <div class="cart-footer__totals">
+      <div class="cart-footer__subtotal">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <span class="cart-footer__price">{{ cart.total_price | money }}</span>
+      </div>
+    </div>
+
+    <div class="cart-footer__ctas">
+      <button type="submit" name="checkout" class="button button--full-width">
+        {{ 'sections.cart.checkout' | t }}
+      </button>
+      <a href="{{ routes.all_products_collection_url }}" class="button button--secondary button--full-width">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cart-footer {
+    padding: 4rem 0;
+  }
+
+  .cart-footer__inner {
+    max-width: 50rem;
+    margin: 0 auto;
+  }
+
+  .cart-footer__subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(var(--color-base-text), 0.1);
+  }
+
+  .cart-footer__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cart footer"
+}
+{% endschema %}

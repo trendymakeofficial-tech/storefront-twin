@@ -1,0 +1,17 @@
+<div class="price {{ price_class }}">
+  {%- if product.price_varies -%}
+    <span class="price-item price-item--regular">
+      {{ 'products.product.price.from_price_html' | t: price: product.price_min | money }}
+    </span>
+  {%- else -%}
+    <span class="price-item price-item--regular">
+      {{ product.price | money }}
+    </span>
+  {%- endif -%}
+
+  {%- if product.compare_at_price_max > product.price -%}
+    <span class="price-item price-item--sale">
+      <s>{{ product.compare_at_price_max | money }}</s>
+    </span>
+  {%- endif -%}
+</div>

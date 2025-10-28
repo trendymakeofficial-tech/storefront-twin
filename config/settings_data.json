@@ -1,0 +1,24 @@
+{
+  "current": {
+    "colors_text": "#121212",
+    "colors_background": "#FFFFFF",
+    "colors_accent": "#121212",
+    "type_header_font": "assistant_n4",
+    "type_body_font": "assistant_n4",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "newsletter_enable": true,
+          "newsletter_heading": "Subscribe to our emails"
+        }
+      }
+    }
+  }
+}

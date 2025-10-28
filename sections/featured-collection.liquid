@@ -1,0 +1,89 @@
+<link href="{{ 'component-card.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'component-price.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<div class="collection section-{{ section.id }}-padding">
+  <div class="collection__title page-width">
+    <h2 class="title">{{ section.settings.title }}</h2>
+  </div>
+
+  <div class="collection__container page-width">
+    <div class="collection__grid grid grid--{{ section.settings.columns_desktop }}-col-desktop">
+      {%- liquid
+        assign products_to_display = section.settings.products_to_show
+        if section.settings.collection.all_products_count < products_to_display
+          assign products_to_display = section.settings.collection.all_products_count
+        endif
+      -%}
+
+      {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        <div class="collection__item grid__item">
+          {% render 'card-product', card_product: product %}
+        </div>
+      {%- else -%}
+        {%- for i in (1..products_to_display) -%}
+          <div class="collection__item grid__item">
+            {% render 'card-product' %}
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_view_all and section.settings.collection.all_products_count > section.settings.products_to_show -%}
+      <div class="collection__view-all center">
+        <a href="{{ section.settings.collection.url }}" class="button">
+          {{ 'sections.featured_collection.view_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Featured collection",
+      "label": "Heading"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Enable \"View all\" button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

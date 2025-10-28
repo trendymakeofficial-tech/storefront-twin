@@ -1,0 +1,42 @@
+<div class="collection-hero">
+  <div class="collection-hero__inner page-width">
+    <h1 class="collection-hero__title">{{ collection.title }}</h1>
+    {%- if collection.description != blank and section.settings.show_collection_description -%}
+      <div class="collection-hero__description">
+        {{ collection.description }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .collection-hero {
+    padding: 6rem 0 4rem;
+    text-align: center;
+  }
+
+  .collection-hero__title {
+    font-size: 4rem;
+    margin: 0 0 2rem;
+  }
+
+  .collection-hero__description {
+    font-size: 1.8rem;
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "Show collection description"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <div class="collection-products page-width">
+    <div class="collection-products__grid grid grid--{{ section.settings.columns_desktop }}-col-desktop">
+      {%- for product in collection.products -%}
+        <div class="grid__item">
+          {% render 'card-product', card_product: product %}
+        </div>
+      {%- else -%}
+        <div class="collection--empty">
+          <p>{{ 'sections.collection_template.empty' | t }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div class="pagination">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="button">{{ 'general.pagination.previous' | t }}</a>
+        {%- endif -%}
+        
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="button">{{ 'general.pagination.next' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+<style>
+  .collection-products {
+    padding: 4rem 0;
+  }
+
+  .collection--empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 0;
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns desktop"
+    }
+  ]
+}
+{% endschema %}

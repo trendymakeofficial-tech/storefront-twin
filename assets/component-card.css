@@ -1,0 +1,53 @@
+.card-wrapper {
+  height: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.card__content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__information {
+  flex-grow: 1;
+}
+
+.card__badge {
+  margin-top: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 0.4rem;
+}
+
+.badge--soldout {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.full-unstyled-link {
+  text-decoration: none;
+  color: inherit;
+}

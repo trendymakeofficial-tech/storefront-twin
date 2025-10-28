@@ -1,0 +1,93 @@
+<div class="cart-items page-width">
+  <h1>{{ 'sections.cart.title' | t }}</h1>
+
+  {%- if cart == empty -%}
+    <div class="cart--empty">
+      <p>{{ 'sections.cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div class="cart__items">
+        {%- for item in cart.items -%}
+          <div class="cart-item">
+            <div class="cart-item__media">
+              {%- if item.image -%}
+                <img src="{{ item | image_url: width: 150 }}" alt="{{ item.image.alt | escape }}">
+              {%- endif -%}
+            </div>
+
+            <div class="cart-item__details">
+              <h3>{{ item.product.title }}</h3>
+              <div class="cart-item__price">{{ item.final_price | money }}</div>
+              
+              <div class="cart-item__quantity">
+                <label for="Quantity-{{ item.index | plus: 1 }}">Quantity</label>
+                <input
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  id="Quantity-{{ item.index | plus: 1 }}"
+                >
+              </div>
+            </div>
+
+            <div class="cart-item__totals">
+              <div class="cart-item__total">{{ item.final_line_price | money }}</div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <button type="submit" name="update" class="button">{{ 'sections.cart.update' | t }}</button>
+    </form>
+  {%- endif -%}
+</div>
+
+<style>
+  .cart-items {
+    padding: 4rem 0;
+  }
+
+  .cart--empty {
+    text-align: center;
+    padding: 6rem 0;
+  }
+
+  .cart__items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 15rem 1fr auto;
+    gap: 2rem;
+    padding: 2rem;
+    border: 1px solid rgba(var(--color-base-text), 0.1);
+    border-radius: 0.8rem;
+  }
+
+  .cart-item__media img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cart-item__quantity input {
+    width: 8rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(var(--color-base-text), 0.2);
+    border-radius: 0.4rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cart items"
+}
+{% endschema %}
